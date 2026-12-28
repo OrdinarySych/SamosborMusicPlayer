@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/badge/Release-v1.2.1-orange?style=flat-square)](https://github.com/OrdinarySych/SamosborMusicPlayer/releases/tag/v1.2.1)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)](LICENSE)
 
-Клиентский мод для Minecraft **26.3 (Fabric)** и конвертер песен для игры на музыкальных инструментах на RP-сервере **Самосбор** (с интеграцией **AriKeys 2.6**).
+Клиентский мод для Minecraft **26.3 (Fabric)** и конвертер песен для игры на музыкальных инструментах на сервере **Самосбор Майнкрафт** (с интеграцией **AriKeys 2.6**).
 
 🌐 **Сайт мода (с интерактивной 25-нотной клавиатурой):** [ordinarysych.github.io/SamosborMusicPlayer](https://ordinarysych.github.io/SamosborMusicPlayer/)
 
