@@ -14,7 +14,7 @@ BUILD_DIR = ROOT / "build"
 DEPS_DIR = BUILD_DIR / "deps"
 CLASSES_DIR = BUILD_DIR / "classes"
 DIST_DIR = ROOT / "dist"
-JAR_NAME = "samosbor-music-player-1.2.0+mc26.3.jar"
+JAR_NAME = "samosbor-music-player-1.2.1+mc26.3.jar"
 INSTANCE_NAME = "26.3 Самосбор"
 
 

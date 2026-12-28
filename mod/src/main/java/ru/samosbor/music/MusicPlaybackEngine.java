@@ -92,6 +92,37 @@ public final class MusicPlaybackEngine {
         return anchorPosMs + elapsedMs * speed;
     }
 
+    public static boolean shouldAutoSwitchPart(
+            boolean autoSwitchEnabled,
+            State state,
+            String heldInstrument,
+            String lastNonNullInstrument
+    ) {
+        return autoSwitchEnabled
+                && state == State.STOPPED
+                && heldInstrument != null
+                && !heldInstrument.equals(lastNonNullInstrument);
+    }
+
+    public static SongData.PartData pickPartForSong(
+            SongData song,
+            String heldInstrument,
+            String preferredPartId,
+            boolean autoSwitchPart
+    ) {
+        if (song == null) {
+            return null;
+        }
+        if (autoSwitchPart) {
+            return song.findBestPartForInstrument(heldInstrument);
+        }
+        SongData.PartData kept = song.findPart(preferredPartId);
+        if (kept != null) {
+            return kept;
+        }
+        return song.findBestPartForInstrument(null);
+    }
+
     // Lock-free getters used by HUD overlay
     public State getState() {
         return vState;
@@ -218,7 +249,7 @@ public final class MusicPlaybackEngine {
         if (part == null) {
             Minecraft mc = Minecraft.getInstance();
             String held = (mc != null && mc.player != null) ? NoteNames.detectInstrument(mc.player.getMainHandItem()) : null;
-            part = song.findBestPartForInstrument(held);
+            part = pickPartForSong(song, held, null, MusicConfig.get().autoSwitchPart);
         }
         currentSong = song;
         currentPart = part;
@@ -324,7 +355,8 @@ public final class MusicPlaybackEngine {
         int curIdx = currentSong != null ? ordered.indexOf(currentSong) : -1;
         SongData next = ordered.get((curIdx + 1) % ordered.size());
         String held = (mc != null && mc.player != null) ? NoteNames.detectInstrument(mc.player.getMainHandItem()) : null;
-        SongData.PartData part = next.findBestPartForInstrument(held);
+        String prefId = currentPart != null ? currentPart.id : MusicConfig.get().lastPartId;
+        SongData.PartData part = pickPartForSong(next, held, prefId, MusicConfig.get().autoSwitchPart);
         playFromPosition(mc, next, part, 0L);
         return vState == State.PLAYING;
     }
@@ -474,10 +506,11 @@ public final class MusicPlaybackEngine {
 
         String held = mc.player != null ? NoteNames.detectInstrument(mc.player.getMainHandItem()) : null;
         SongData.PartData chosen;
-        if (song == currentSong && currentPart != null && (held == null || held.equalsIgnoreCase(currentPart.instrument))) {
+        if (song == currentSong && currentPart != null && (!cfg.autoSwitchPart || held == null || held.equalsIgnoreCase(currentPart.instrument))) {
             chosen = currentPart;
         } else {
-            chosen = song.findBestPartForInstrument(held);
+            String prefId = currentPart != null ? currentPart.id : cfg.lastPartId;
+            chosen = pickPartForSong(song, held, prefId, cfg.autoSwitchPart);
         }
         long targetPos = SyncCode.computeLivePosMs(parsed, System.currentTimeMillis(), cfg.joinLatencyMs);
         if (targetPos >= song.durationMs - 200L) {
@@ -580,9 +613,9 @@ public final class MusicPlaybackEngine {
         MusicConfig cfg = MusicConfig.get();
 
         synchronized (this) {
-            // Auto-switch part when changing held instrument while stopped/paused
-            if (cfg.autoSwitchPart && held != null && !held.equals(lastHeldInstrument)) {
-                if (vState != State.PLAYING && currentSong != null) {
+            // Auto-switch part only when stopped and actually changing to a different held instrument
+            if (held != null) {
+                if (shouldAutoSwitchPart(cfg.autoSwitchPart, vState, held, lastHeldInstrument) && currentSong != null) {
                     SongData.PartData best = currentSong.findBestPartForInstrument(held);
                     if (best != null && best != currentPart) {
                         currentPart = best;
@@ -594,8 +627,8 @@ public final class MusicPlaybackEngine {
                         setTransientStatus("Партия: " + best.name, 1400L);
                     }
                 }
+                lastHeldInstrument = held;
             }
-            lastHeldInstrument = held;
 
             if (vState == State.PLAYING && cfg.requireInstrument && held == null) {
                 pause(mc);

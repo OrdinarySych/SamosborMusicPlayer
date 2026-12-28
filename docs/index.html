@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Samosbor Music Player — Мод и конвертер песен для Minecraft 26.3</title>
   <meta name="description" content="Клиентский Fabric-мод и конвертер Guitar Pro / MIDI / MP3 для игры на музыкальных инструментах на RP-сервере Самосбор (Minecraft 26.3 + AriKeys 2.6)." />
-  <meta property="og:title" content="Samosbor Music Player v1.2.0 (Minecraft 26.3)" />
+  <meta property="og:title" content="Samosbor Music Player v1.2.1 (Minecraft 26.3)" />
   <meta property="og:description" content="Мультиинструментальный проигрыватель, ансамбль с подхватом на слух и конвертер Guitar Pro / MIDI / MP3 для Самосбор RP." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ordinarysych.github.io/SamosborMusicPlayer/" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <meta property="og:image" content="https://ordinarysych.github.io/SamosborMusicPlayer/icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="nav-wrap">
@@ -36,7 +38,7 @@
           <span class="badge badge-green">MC 26.3</span>
           <span class="badge">Fabric ≥ 0.19</span>
           <span class="badge">Java 25</span>
-          <span class="badge badge-amber">v1.2.0</span>
+          <span class="badge badge-amber">v1.2.1</span>
           <span class="badge badge-green">0 ms main-thread</span>
         </div>
         <h1>Музыкальный плеер и ансамбль для <span>Самосбор RP</span></h1>
@@ -45,10 +47,10 @@
           подхватом игры друзей «на слух» без чата и конвертером из Guitar Pro, MIDI и MP3.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases/download/v1.2.0/samosbor-music-player-1.2.0+mc26.3.jar">
+          <a class="btn btn-primary" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases/download/v1.2.1/samosbor-music-player-1.2.1+mc26.3.jar">
             ↓ Скачать мод (.jar)
           </a>
-          <a class="btn btn-secondary" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases/download/v1.2.0/SamosborMusicPlayer-1.2.0-Converter.zip">
+          <a class="btn btn-secondary" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases/download/v1.2.1/SamosborMusicPlayer-1.2.1-Converter.zip">
             ↓ Мод + Конвертер (.zip)
           </a>
           <a class="btn btn-ghost" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases" target="_blank" rel="noopener">
@@ -176,7 +178,7 @@
 
         <div class="tab-panel active" data-install-panel="mod">
           <ol class="steps">
-            <li>Скачайте <code>samosbor-music-player-1.2.0+mc26.3.jar</code> и положите в папку <code>mods/</code> вашего клиента <strong>Minecraft 26.3 (Fabric)</strong>.</li>
+            <li>Скачайте <code>samosbor-music-player-1.2.1+mc26.3.jar</code> и положите в папку <code>mods/</code> вашего клиента <strong>Minecraft 26.3 (Fabric)</strong>.</li>
             <li>Убедитесь, что в <code>mods/</code> также стоят <strong>Fabric API</strong> для 26.3 и <strong>AriKeys 2.6</strong>.</li>
             <li>Запустите игру, зайдите на сервер и нажмите <code>;</code> — откроется меню музыки.</li>
             <li>Перетащите свои <code>.json</code> или <code>.mid</code> файлы прямо на окно Minecraft — мод сам скопирует их и обновит список.</li>
@@ -190,7 +192,7 @@
         <div class="tab-panel" data-install-panel="conv">
           <ol class="steps">
             <li>Установите <strong>Python 3.11</strong> с галочкой <em>Add Python to PATH</em> (<a href="https://www.python.org/downloads/release/python-3119/" target="_blank" rel="noopener">скачать с python.org</a>).</li>
-            <li>Распакуйте <code>SamosborMusicPlayer-1.2.0-Converter.zip</code> в удобную папку (например, <code>C:\SamosborMusic</code>).</li>
+            <li>Распакуйте <code>SamosborMusicPlayer-1.2.1-Converter.zip</code> в удобную папку (например, <code>C:\SamosborMusic</code>).</li>
             <li>Запустите двойным кликом <code>install.bat</code>: на шаге 1 выберите папку Minecraft (находит PrismLauncher, MultiMC, Modrinth и <code>.minecraft</code>), на шаге 2 выберите режим конвертера (только MIDI/GP ~5 сек или полный с MP3 ~1.5 ГБ).</li>
             <li>Перетаскивайте нужные файлы на <code>convert_song.bat</code> (или запускайте двойным кликом) — готовый <code>.json</code> сразу появится в игре.</li>
           </ol>
@@ -359,6 +361,10 @@
                 <td>Включить / выключить автопоиск песен рядом</td>
               </tr>
               <tr>
+                <td><div class="cmd-cell"><code>/smusic autoswitch</code><button type="button" class="copy-btn" data-copy="/smusic autoswitch">Copy</button></div></td>
+                <td>Включить / выключить автовыбор партии по инструменту</td>
+              </tr>
+              <tr>
                 <td><div class="cmd-cell"><code>/smusic sync 5</code><button type="button" class="copy-btn" data-copy="/smusic sync 5">Copy</button></div></td>
                 <td>Синхронный старт по UTC-часам (5–30 сек)</td>
               </tr>
@@ -404,6 +410,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -164,6 +164,15 @@ public final class SamosborMusicMod implements ClientModInitializer {
                             ));
                             return 1;
                         }))
+                        .then(ClientCommands.literal("autoswitch").executes(ctx -> {
+                            MusicConfig cfg = MusicConfig.get();
+                            cfg.autoSwitchPart = !cfg.autoSwitchPart;
+                            MusicConfig.save();
+                            ctx.getSource().sendFeedback(Component.literal(
+                                    "§b[Музыка] Автовыбор партии по инструменту: " + (cfg.autoSwitchPart ? "§aВКЛ" : "§cВЫКЛ")
+                            ));
+                            return 1;
+                        }))
                         .then(ClientCommands.literal("sync")
                                 .executes(ctx -> {
                                     MusicPlaybackEngine.INSTANCE.startClockSync(ctx.getSource().getClient(), MusicConfig.get().syncIntervalSec);
@@ -215,7 +224,11 @@ public final class SamosborMusicMod implements ClientModInitializer {
                                             }
                                             Minecraft mc = ctx.getSource().getClient();
                                             String held = mc.player != null ? NoteNames.detectInstrument(mc.player.getMainHandItem()) : null;
-                                            MusicPlaybackEngine.INSTANCE.selectSongAndPart(song, song.findBestPartForInstrument(held));
+                                            SongData.PartData curPart = MusicPlaybackEngine.INSTANCE.getCurrentPart();
+                                            String prefId = curPart != null ? curPart.id : MusicConfig.get().lastPartId;
+                                            SongData.PartData chosen = MusicPlaybackEngine.pickPartForSong(
+                                                    song, held, prefId, MusicConfig.get().autoSwitchPart);
+                                            MusicPlaybackEngine.INSTANCE.selectSongAndPart(song, chosen);
                                             MusicPlaybackEngine.INSTANCE.play(mc);
                                             return 1;
                                         })))

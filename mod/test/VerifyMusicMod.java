@@ -68,6 +68,32 @@ public final class VerifyMusicMod {
         double posFast = MusicPlaybackEngine.computeAnchoredPosMs(10_000.0, anchorNano, anchorNano + 400_000_000L, 1.25);
         check(Math.abs(posFast - 10_500.0) < 0.001, "anchored clock 1.25x got " + posFast);
 
+        // 4c. Auto-switch part gating & pause/re-equip protection
+        check(!MusicPlaybackEngine.shouldAutoSwitchPart(false, MusicPlaybackEngine.State.STOPPED, "guitar", "bass"),
+                "autoSwitch disabled prevents switch");
+        check(!MusicPlaybackEngine.shouldAutoSwitchPart(true, MusicPlaybackEngine.State.PAUSED, "guitar", "bass"),
+                "paused playback never auto-switches");
+        check(!MusicPlaybackEngine.shouldAutoSwitchPart(true, MusicPlaybackEngine.State.PLAYING, "guitar", "bass"),
+                "playing playback never auto-switches");
+        check(!MusicPlaybackEngine.shouldAutoSwitchPart(true, MusicPlaybackEngine.State.STOPPED, "guitar", "guitar"),
+                "re-equipping same instrument never auto-switches");
+        check(!MusicPlaybackEngine.shouldAutoSwitchPart(true, MusicPlaybackEngine.State.STOPPED, null, "guitar"),
+                "empty hand never auto-switches");
+        check(MusicPlaybackEngine.shouldAutoSwitchPart(true, MusicPlaybackEngine.State.STOPPED, "bass", "guitar"),
+                "instrument swap while stopped auto-switches");
+
+        SongData synthSong = new SongData();
+        synthSong.parts.add(new SongData.PartData("guitar", "Гитара", "guitar", 42,
+                List.of(new SongData.NoteEvent(0, 0, 100))));
+        synthSong.parts.add(new SongData.PartData("solo", "Соло", "guitar", 42,
+                List.of(new SongData.NoteEvent(0, 12, 100))));
+        check("solo".equals(MusicPlaybackEngine.pickPartForSong(synthSong, "guitar", "solo", false).id),
+                "autoSwitch off keeps preferred solo part");
+        check("guitar".equals(MusicPlaybackEngine.pickPartForSong(synthSong, "guitar", "solo", true).id),
+                "autoSwitch on picks held instrument part");
+        check("solo".equals(MusicPlaybackEngine.pickPartForSong(synthSong, "guitar", null, false).id),
+                "autoSwitch off without preferred falls back to solo");
+
         // 5. Direct MIDI loading on user's real MIDI file
         Path midiPath = Path.of("C:\\Users\\Sych\\Downloads\\Everlasting Summer - Blow with The Fires [MIDIfind.com].mid");
         if (Files.isRegularFile(midiPath)) {

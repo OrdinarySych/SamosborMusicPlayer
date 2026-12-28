@@ -1,5 +1,6 @@
 package ru.samosbor.music;
 
+import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -9,6 +10,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -52,6 +54,7 @@ public final class MusicScreen extends Screen {
     private Button filterBtn;
     private Button favBtn;
     private Button deleteBtn;
+    private Button autoSwitchBtn;
     private Button playPauseBtn;
     private Button syncClockBtn;
     private Button waitCueBtn;
@@ -133,7 +136,7 @@ public final class MusicScreen extends Screen {
         songListH = panelH - 56 - 30;
 
         // Right header action buttons: Favorite & Delete (2-click confirm)
-        int actY = panelY + 34;
+        int actY = panelY + 32;
         int delW = 54;
         int favW = 20;
         favBtn = addRenderableWidget(Button.builder(Component.literal("☆"), b -> {
@@ -146,9 +149,21 @@ public final class MusicScreen extends Screen {
         deleteBtn = addRenderableWidget(Button.builder(Component.literal("✕"), b -> onDeleteClicked())
                 .bounds(rightX + rightW - delW, actY, delW, 18).build());
 
+        int autoSwitchW = 88;
+        autoSwitchBtn = addRenderableWidget(Button.builder(Component.literal("Автовыбор:✓"), b -> {
+            MusicConfig cfg = MusicConfig.get();
+            cfg.autoSwitchPart = !cfg.autoSwitchPart;
+            MusicConfig.save();
+            MusicPlaybackEngine.INSTANCE.setTransientStatus(
+                    cfg.autoSwitchPart ? "Автовыбор партии: ВКЛ" : "Автовыбор партии: ВЫКЛ",
+                    1600L
+            );
+            updateButtonLabels();
+        }).bounds(rightX + rightW - autoSwitchW, panelY + 52, autoSwitchW, 18).build());
+
         // Right: Parts list
-        partListY = panelY + 68;
-        partListH = 98;
+        partListY = panelY + 72;
+        partListH = 94;
 
         // Row 1: Playback (Play/Pause, Stop, Next)
         int btnY1 = partListY + partListH + 6;
@@ -423,7 +438,9 @@ public final class MusicScreen extends Screen {
         }
         String held = (minecraft != null && minecraft.player != null)
                 ? NoteNames.detectInstrument(minecraft.player.getMainHandItem()) : null;
-        selectedPart = selectedSong.findBestPartForInstrument(held);
+        String preferredId = selectedPart != null ? selectedPart.id : MusicConfig.get().lastPartId;
+        selectedPart = MusicPlaybackEngine.pickPartForSong(
+                selectedSong, held, preferredId, MusicConfig.get().autoSwitchPart);
         partScroll = 0;
     }
 
@@ -471,6 +488,9 @@ public final class MusicScreen extends Screen {
             }
             deleteBtn.setMessage(Component.literal(confirming ? "Точно?" : "✕"));
             deleteBtn.active = selectedSong != null;
+        }
+        if (autoSwitchBtn != null) {
+            autoSwitchBtn.setMessage(Component.literal(cfg.autoSwitchPart ? "Автовыбор:✓" : "Автовыбор:×"));
         }
         if (playPauseBtn != null) {
             playPauseBtn.setMessage(Component.literal(st == MusicPlaybackEngine.State.PLAYING ? "⏸ Пауза" : "▶ Играть"));
@@ -534,8 +554,8 @@ public final class MusicScreen extends Screen {
     private void openSongsFolder() {
         try {
             Path dir = MusicConfig.getSongsDir();
-            dir.toFile().mkdirs();
-            new ProcessBuilder("explorer.exe", dir.toAbsolutePath().toString()).start();
+            Files.createDirectories(dir);
+            Blaze3D.openPath(dir);
         } catch (Throwable t) {
             MusicPlaybackEngine.INSTANCE.setTransientStatus("Не удалось открыть папку", 2500L);
         }
@@ -625,11 +645,11 @@ public final class MusicScreen extends Screen {
 
         // Right header info
         if (selectedSong != null) {
-            gui.text(font, trim(selectedSong.title, rightW - 84), rightX, panelY + 38, 0xFFFFFFFF);
-            String meta = String.format(Locale.ROOT, "BPM: %.0f  |  %s  |  Партии:", selectedSong.bpm, SongData.formatTime(selectedSong.durationMs));
-            gui.text(font, meta, rightX, panelY + 53, 0xFF9EA7B3);
+            gui.text(font, trim(selectedSong.title, rightW - 84), rightX, panelY + 36, 0xFFFFFFFF);
+            String meta = String.format(Locale.ROOT, "BPM: %.0f | %s", selectedSong.bpm, SongData.formatTime(selectedSong.durationMs));
+            gui.text(font, trim(meta, rightW - 92), rightX, panelY + 57, 0xFF9EA7B3);
         } else {
-            gui.text(font, "Выбери песню слева", rightX, panelY + 40, 0xFF8B949E);
+            gui.text(font, "Выбери песню слева", rightX, panelY + 38, 0xFF8B949E);
         }
 
         // Right parts frame

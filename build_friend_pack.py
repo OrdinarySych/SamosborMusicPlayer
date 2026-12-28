@@ -7,7 +7,7 @@ import os
 import sys
 
 ROOT = Path(__file__).resolve().parent
-MOD_JAR = ROOT / "mod" / "dist" / "samosbor-music-player-1.2.0+mc26.3.jar"
+MOD_JAR = ROOT / "mod" / "dist" / "samosbor-music-player-1.2.1+mc26.3.jar"
 ARIKEYS_JAR = (
     Path(os.environ.get("APPDATA", ""))
     / "PrismLauncher"
@@ -17,8 +17,8 @@ ARIKEYS_JAR = (
     / "mods"
     / "arikeys-fabric-2.6.jar"
 )
-OUT_ZIP = ROOT / "SamosborMusicPlayer-1.2.0-Pack.zip"
-PUBLIC_OUT_ZIP = ROOT / "SamosborMusicPlayer-1.2.0-Converter.zip"
+OUT_ZIP = ROOT / "SamosborMusicPlayer-1.2.1-Pack.zip"
+PUBLIC_OUT_ZIP = ROOT / "SamosborMusicPlayer-1.2.1-Converter.zip"
 
 CONVERTER_FILES = [
     "convert_song.py",
@@ -31,11 +31,11 @@ CONVERTER_FILES = [
     "setup_wizard.py",
 ]
 
-README_TEXT = """Самосбор: Музыка — Универсальный пакет v1.2.0 (Minecraft 26.3, Fabric)
+README_TEXT = """Самосбор: Музыка — Универсальный пакет v1.2.1 (Minecraft 26.3, Fabric)
 =======================================================================
 
 В архиве:
-  mods\\samosbor-music-player-1.2.0+mc26.3.jar   — наш мод (оптимизированный, без фризов)
+  mods\\samosbor-music-player-1.2.1+mc26.3.jar   — наш мод (оптимизированный, без фризов)
   mods\\arikeys-fabric-2.6.jar                   — AriKeys для 26.3
   songs\\*.json                                  — готовые песни (работают сразу)
   convert_song.bat + converter\\*.py             — конвертер MIDI и MP3/WAV в партии
@@ -106,11 +106,11 @@ README_TEXT = """Самосбор: Музыка — Универсальный �
 """
 
 
-PUBLIC_README_TEXT = """Самосбор: Музыка — Мод и конвертер v1.2.0 (Minecraft 26.3, Fabric)
+PUBLIC_README_TEXT = """Самосбор: Музыка — Мод и конвертер v1.2.1 (Minecraft 26.3, Fabric)
 =================================================================
 
 В публичном архиве:
-  mods\\samosbor-music-player-1.2.0+mc26.3.jar   — клиентский мод
+  mods\\samosbor-music-player-1.2.1+mc26.3.jar   — клиентский мод
   convert_song.bat + converter\\*.py             — конвертер Guitar Pro / MIDI / MP3
   install.bat                                   — автоматический мастер установки
 
@@ -130,7 +130,7 @@ arikeys-fabric-2.6.jar в этот архив НЕ входят — AriKeys 2.6 
 
 ВАРИАНТ 1: БЫСТРЫЙ (ТОЛЬКО МОД)
 -------------------------------
-1. Скопируй mods\\samosbor-music-player-1.2.0+mc26.3.jar в папку mods твоего
+1. Скопируй mods\\samosbor-music-player-1.2.1+mc26.3.jar в папку mods твоего
    Minecraft 26.3 (Fabric).
 2. Убедись, что в mods также стоят Fabric API для 26.3 и AriKeys 2.6.
 3. Запусти игру, зайди на сервер и нажми  ;  (откроется меню музыки).
