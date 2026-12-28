@@ -24,7 +24,7 @@
   const keyEls = new Map();
   const lastNoteEl = document.getElementById("lastNote");
   const instInfoEl = document.getElementById("instInfo");
-  const keyboardEl = document.getElementById("keyboard");
+  const keyboardEl = document.getElementById("pianoKeyboard");
 
   function ensureAudio() {
     if (!audioCtx) {
