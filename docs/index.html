@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samosbor Music Player — Мод и конвертер песен для Minecraft 26.3</title>
+  <meta name="description" content="Клиентский Fabric-мод и конвертер Guitar Pro / MIDI / MP3 для игры на музыкальных инструментах на RP-сервере Самосбор (Minecraft 26.3 + AriKeys 2.6)." />
+  <meta property="og:title" content="Samosbor Music Player v1.2.0 (Minecraft 26.3)" />
+  <meta property="og:description" content="Мультиинструментальный проигрыватель, ансамбль с подхватом на слух и конвертер Guitar Pro / MIDI / MP3 для Самосбор RP." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ordinarysych.github.io/SamosborMusicPlayer/" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">♫</span>
+        <span>Samosbor Music Player</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#features">Возможности</a>
+        <a href="#keyboard">Клавиатура</a>
+        <a href="#install">Установка</a>
+        <a href="#ensemble">Ансамбль</a>
+        <a href="#commands">Команды</a>
+        <a class="nav-gh" href="https://github.com/OrdinarySych/SamosborMusicPlayer" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge badge-green">MC 26.3</span>
+          <span class="badge">Fabric ≥ 0.19</span>
+          <span class="badge">Java 25</span>
+          <span class="badge badge-amber">v1.2.0</span>
+          <span class="badge badge-green">0 ms main-thread</span>
+        </div>
+        <h1>Музыкальный плеер и ансамбль для <span>Самосбор RP</span></h1>
+        <p class="hero-lead">
+          Клиентский мод для Minecraft 26.3 с прямой интеграцией AriKeys 2.6, меню выбора партий,
+          подхватом игры друзей «на слух» без чата и конвертером из Guitar Pro, MIDI и MP3.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases/download/v1.2.0/samosbor-music-player-1.2.0+mc26.3.jar">
+            ↓ Скачать мод (.jar)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases/download/v1.2.0/SamosborMusicPlayer-1.2.0-Converter.zip">
+            ↓ Мод + Конвертер (.zip)
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases" target="_blank" rel="noopener">
+            Все релизы
+          </a>
+        </div>
+        <p class="hero-note">
+          Требуется Fabric API для 26.3 и AriKeys 2.6 (устанавливается отдельно; вручную биндить клавиши в AriKeys не нужно).
+          Готовые песни с авторскими правами в релиз не входят.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Возможности</div>
+          <h2>Всё для сольной игры и целой группы</h2>
+          <p>Создан специально под механику 25-нотных инструментов сервера Самосбор — без фризов, без ручных биндов и с нормальным звучанием.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>🎸 Поддержка всех инструментов</h3>
+            <p>
+              Работает с <strong>Гитарой «Елисей»</strong>, <strong>Бас-гитарой «Tiner»</strong>,
+              <strong>Флейтой «фальшь»</strong> и <strong>Пианино</strong> (задел на будущее).
+              Автоматически переключает партию при смене инструмента в руке и подгоняет ноты под октаву.
+            </p>
+            <span class="card-tag">25 нот · F#3–F#5</span>
+          </article>
+
+          <article class="card">
+            <h3>🤝 Ансамбль — 3 режима синхронизации</h3>
+            <p>
+              Стартуйте одновременно по UTC-часам (<code>:05с</code>), подхватывайте игру соседа
+              «на слух» с точностью до миллисекунд или отправляйте точный код <code>[SM1|...]</code>
+              через Discord и буфер обмена.
+            </p>
+            <span class="card-tag card-tag-amber">Без /msg и спама в чат</span>
+          </article>
+
+          <article class="card">
+            <h3>🎛 Конвертер GP / MIDI / MP3</h3>
+            <p>
+              Поддерживает <code>.gp3</code>, <code>.gp4</code>, <code>.gp5</code>, <code>.gpx</code>, <code>.gp</code>
+              (лучшее качество с репризами и лигами), повреждённые интернет-MIDI и аудиофайлы через
+              Demucs + Basic Pitch ONNX.
+            </p>
+            <span class="card-tag">Drag &amp; Drop .json / .mid</span>
+          </article>
+
+          <article class="card">
+            <h3>⚡ Оптимизация без фризов</h3>
+            <p>
+              Библиотека песен грузится и кэшируется в фоновом потоке. Распознавание нот вокруг работает
+              на отдельном потоке с предвычисленными индексами — основной поток Minecraft не тормозит.
+            </p>
+            <span class="card-tag">Монотонные часы без дрифта</span>
+          </article>
+        </div>
+
+        <div class="stat-bar">
+          <div class="stat">
+            <div class="stat-val">25</div>
+            <div class="stat-label">хроматических нот (F#3–F#5)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">0 мс</div>
+            <div class="stat-label">нагрузка матчера на main thread</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">28 бл.</div>
+            <div class="stat-label">радиус подхвата «на слух»</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">5 GP</div>
+            <div class="stat-label">форматов Guitar Pro (.gp3–.gp)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="keyboard">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Интерактивный тест</div>
+          <h2>25-нотный диапазон Самосбора</h2>
+          <p>Нажимай клавиши ниже, чтобы послушать точный диапазон <code>F#3–F#5</code>, который использует сервер и AriKeys. Доступно переключение между четырьмя инструментами.</p>
+        </div>
+
+        <div class="synth-panel">
+          <div class="synth-controls">
+            <div class="inst-group" role="tablist" aria-label="Инструмент">
+              <button type="button" class="inst-btn active" data-inst="guitar">Гитара</button>
+              <button type="button" class="inst-btn" data-inst="bass">Бас</button>
+              <button type="button" class="inst-btn" data-inst="flute">Флейта</button>
+              <button type="button" class="inst-btn" data-inst="piano">Пианино</button>
+            </div>
+            <button type="button" class="demo-btn" id="playDemo">▶ Проиграть тест-перебор</button>
+          </div>
+          <div class="keyboard-scroll">
+            <div class="keyboard" id="keyboard" aria-label="Клавиатура 25 нот от F#3 до F#5"></div>
+          </div>
+          <div class="synth-meta">
+            <span id="instInfo">Гитара «Елисей» · baseMidi 42 · 25 нот (F#3–F#5)</span>
+            <span id="lastNote">Нажми любую клавишу…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Установка</div>
+          <h2>Запуск за пару минут</h2>
+          <p>Выберите удобный вариант: просто поставить мод или установить вместе с конвертером своих песен.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-install-tab="mod">Только мод</button>
+          <button type="button" class="tab-btn" data-install-tab="conv">Мод + Конвертер (Windows)</button>
+        </div>
+
+        <div class="tab-panel active" data-install-panel="mod">
+          <ol class="steps">
+            <li>Скачайте <code>samosbor-music-player-1.2.0+mc26.3.jar</code> и положите в папку <code>mods/</code> вашего клиента <strong>Minecraft 26.3 (Fabric)</strong>.</li>
+            <li>Убедитесь, что в <code>mods/</code> также стоят <strong>Fabric API</strong> для 26.3 и <strong>AriKeys 2.6</strong>.</li>
+            <li>Запустите игру, зайдите на сервер и нажмите <code>;</code> — откроется меню музыки.</li>
+            <li>Перетащите свои <code>.json</code> или <code>.mid</code> файлы прямо на окно Minecraft — мод сам скопирует их и обновит список.</li>
+          </ol>
+          <div class="callout">
+            В настройках AriKeys <strong>не нужно</strong> вручную назначать 25 клавиш — мод вызывает API AriKeys напрямую.
+            Для проверки напишите в чате <code>/smusic debug</code> (должно быть <code>25/25</code>).
+          </div>
+        </div>
+
+        <div class="tab-panel" data-install-panel="conv">
+          <ol class="steps">
+            <li>Установите <strong>Python 3.11</strong> с галочкой <em>Add Python to PATH</em> (<a href="https://www.python.org/downloads/release/python-3119/" target="_blank" rel="noopener">скачать с python.org</a>).</li>
+            <li>Распакуйте <code>SamosborMusicPlayer-1.2.0-Converter.zip</code> в удобную папку (например, <code>C:\SamosborMusic</code>).</li>
+            <li>Запустите двойным кликом <code>install.bat</code>: на шаге 1 выберите папку Minecraft (находит PrismLauncher, MultiMC, Modrinth и <code>.minecraft</code>), на шаге 2 выберите режим конвертера (только MIDI/GP ~5 сек или полный с MP3 ~1.5 ГБ).</li>
+            <li>Перетаскивайте нужные файлы на <code>convert_song.bat</code> (или запускайте двойным кликом) — готовый <code>.json</code> сразу появится в игре.</li>
+          </ol>
+          <div class="callout callout-green">
+            После конвертации в игре достаточно нажать кнопку <strong>«Обновить»</strong> в меню мода или ввести <code>/smusic reload</code>.
+          </div>
+        </div>
+
+        <div class="conv-box">
+          <h3>Режимы конвертера</h3>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-conv-tab="gp">Guitar Pro</button>
+            <button type="button" class="tab-btn" data-conv-tab="midi">MIDI</button>
+            <button type="button" class="tab-btn" data-conv-tab="clean">MP3 Clean</button>
+            <button type="button" class="tab-btn" data-conv-tab="chords">MP3 Chords</button>
+            <button type="button" class="tab-btn" data-conv-tab="yourmt3">YourMT3+ (GPU)</button>
+          </div>
+          <div class="conv-detail active" data-conv-panel="gp">
+            <div class="conv-detail-head">
+              <strong>Лучшее качество партий</strong>
+              <code>convert_song.bat</code>
+            </div>
+            <p>Поддержка <code>.gp3</code>, <code>.gp4</code>, <code>.gp5</code>, <code>.gpx</code> и <code>.gp</code>. Учитывает репризы, лиги и смены темпа, чисто разделяет гитару, бас и мелодию.</p>
+          </div>
+          <div class="conv-detail" data-conv-panel="midi">
+            <div class="conv-detail-head">
+              <strong>Быстрый импорт и восстановление</strong>
+              <code>convert_song.bat</code>
+            </div>
+            <p>Читает <code>.mid</code> / <code>.midi</code> напрямую. Встроенное восстановление <code>MTrk</code>-чанков чинит битые файлы с интернета, которые не открываются обычными парсерами.</p>
+          </div>
+          <div class="conv-detail" data-conv-panel="clean">
+            <div class="conv-detail-head">
+              <strong>Чистый разбор аудио (по умолчанию)</strong>
+              <code>convert_song.bat</code>
+            </div>
+            <p>Demucs + Basic Pitch ONNX с мягкой квантизацией, сохранением хроматических аккордов и RMS-гейтом вокала против протекания гитары.</p>
+          </div>
+          <div class="conv-detail" data-conv-panel="chords">
+            <div class="conv-detail-head">
+              <strong>Авто-аккорды из MP3</strong>
+              <code>convert_song_chords.bat</code>
+            </div>
+            <p>Строит ровный гитарный бой и басовую линию по гармонии трека плюс чистую вокальную мелодию для флейты. Старый «сырой» режим также сохранён в <code>convert_song_raw.bat</code>.</p>
+          </div>
+          <div class="conv-detail" data-conv-panel="yourmt3">
+            <div class="conv-detail-head">
+              <strong>Нейросетевой режим (опционально)</strong>
+              <code>convert_song_yourmt3.bat</code>
+            </div>
+            <p>Для владельцев видеокарт NVIDIA (CUDA). Использует локальное окружение <code>.venv-yourmt3</code> и модель YourMT3+ (в публичный архив веса не входят).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ensemble">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Ансамбль</div>
+          <h2>Играйте вместе без рассинхрона</h2>
+          <p>Три независимых способа вступить в песню одновременно — выберите тот, что удобнее в вашей ситуации.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>⏱ По UTC-часам</h3>
+            <p>
+              Все берут инструменты, выбирают одну песню и свою партию, и в одном 5-секундном окне
+              жмут <strong>«:05с»</strong>. Старт происходит в одну и ту же миллисекунду.
+            </p>
+            <span class="card-tag">Точность по часам</span>
+          </article>
+
+          <article class="card">
+            <h3>♫ На слух (Live Join)</h3>
+            <p>
+              Если друг уже играет, подойдите ближе 28 блоков и подождите 3–5 секунд. Появится плашка
+              <strong>«Рядом играют»</strong> — нажмите, и ваша партия подхватит текущую секунду.
+              Кнопка <code>↻</code> переключает повторы/припевы.
+            </p>
+            <span class="card-tag">Подстройка -25 / +25 мс</span>
+          </article>
+
+          <article class="card">
+            <h3>📋 Код через Discord</h3>
+            <p>
+              Играющий жмёт <strong>«Код»</strong> и кидает строку <code>[SM1|...]</code> в Discord.
+              Друг жмёт <strong>«Вставить»</strong> (или <code>Ctrl+V</code> в меню мода) и мгновенно
+              вступает в нужную долю со скоростью и транспозицией.
+            </p>
+            <span class="card-tag card-tag-amber">Работает на любом расстоянии</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Управление</div>
+          <h2>Горячие клавиши и команды</h2>
+          <p>Клавиши настраиваются в <em>Настройки → Управление → «Самосбор: Музыка»</em>. Нажми кнопку копирования справа от команды.</p>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 20px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Клавиша</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>;</code></td>
+                <td>Открыть / закрыть меню музыки</td>
+              </tr>
+              <tr>
+                <td><code>'</code></td>
+                <td>Быстрый Старт / Пауза</td>
+              </tr>
+              <tr>
+                <td><em>(не назначена)</em></td>
+                <td>Остановить музыку · Синхронный старт (<code>:05с</code>) · Присоединиться к игре рядом</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Команда</th>
+                <th>Описание</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic</code><button type="button" class="copy-btn" data-copy="/smusic">Copy</button></div></td>
+                <td>Открыть меню мода</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic reload</code><button type="button" class="copy-btn" data-copy="/smusic reload">Copy</button></div></td>
+                <td>Перечитать папку песен и обновить привязки AriKeys</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic list</code><button type="button" class="copy-btn" data-copy="/smusic list">Copy</button></div></td>
+                <td>Вывести список загруженных песен</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic play</code><button type="button" class="copy-btn" data-copy="/smusic play">Copy</button></div></td>
+                <td>Запустить текущую песню (или указать название)</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic stop</code><button type="button" class="copy-btn" data-copy="/smusic stop">Copy</button></div></td>
+                <td>Остановить воспроизведение</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic next</code><button type="button" class="copy-btn" data-copy="/smusic next">Copy</button></div></td>
+                <td>Переключить на следующую песню</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic autodetect</code><button type="button" class="copy-btn" data-copy="/smusic autodetect">Copy</button></div></td>
+                <td>Включить / выключить автопоиск песен рядом</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic sync 5</code><button type="button" class="copy-btn" data-copy="/smusic sync 5">Copy</button></div></td>
+                <td>Синхронный старт по UTC-часам (5–30 сек)</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic cue</code><button type="button" class="copy-btn" data-copy="/smusic cue">Copy</button></div></td>
+                <td>Синхронный старт по сигналу в чате</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic join</code><button type="button" class="copy-btn" data-copy="/smusic join">Copy</button></div></td>
+                <td>Присоединиться к распознанной рядом песне</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic code</code><button type="button" class="copy-btn" data-copy="/smusic code">Copy</button></div></td>
+                <td>Скопировать код синхронизации <code>[SM1|...]</code> в буфер</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic paste</code><button type="button" class="copy-btn" data-copy="/smusic paste">Copy</button></div></td>
+                <td>Вставить код синхронизации из буфера обмена</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic nudge -25</code><button type="button" class="copy-btn" data-copy="/smusic nudge -25">Copy</button></div></td>
+                <td>Сдвинуть тайминг воспроизведения (-2000..2000 мс)</td>
+              </tr>
+              <tr>
+                <td><div class="cmd-cell"><code>/smusic debug</code><button type="button" class="copy-btn" data-copy="/smusic debug">Copy</button></div></td>
+                <td>Проверить связь с AriKeys (должно быть <code>25/25</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>Samosbor Music Player · Лицензия MIT · © 2026 OrdinarySych</div>
+      <div class="footer-links">
+        <a href="https://github.com/OrdinarySych/SamosborMusicPlayer" target="_blank" rel="noopener">Репозиторий</a>
+        <a href="https://github.com/OrdinarySych/SamosborMusicPlayer/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="https://github.com/OrdinarySych/SamosborMusicPlayer/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

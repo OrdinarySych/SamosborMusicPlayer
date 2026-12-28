@@ -1,0 +1,34 @@
+# Python virtual environments & caches
+.venv/
+.venv-yourmt3/
+yourmt3/
+**/__pycache__/
+*.py[cod]
+converter/.cache/
+converter_config.json
+
+# Mod build & packaged artifacts (published via GitHub Releases)
+mod/build/
+mod/dist/
+*.jar
+*.zip
+
+# Local songs & source music files
+songs/
+*.mid
+*.midi
+*.mp3
+*.wav
+*.ogg
+*.flac
+*.gp
+*.gp3
+*.gp4
+*.gp5
+*.gpx
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
